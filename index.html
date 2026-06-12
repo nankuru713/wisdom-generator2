@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>偉人の言葉ジェネレーター｜リハビリ管理職に贈る</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg2: #f5f4f0;
+  --bg3: #eeedea;
+  --text: #1a1a1a;
+  --text2: #555550;
+  --text3: #999990;
+  --border: rgba(0,0,0,0.12);
+  --border2: rgba(0,0,0,0.22);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --bg2: #2c2c2e;
+    --bg3: #3a3a3c;
+    --text: #f2f2f7;
+    --text2: #aeaeb2;
+    --text3: #636366;
+    --border: rgba(255,255,255,0.12);
+    --border2: rgba(255,255,255,0.22);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
+.container{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.eyebrow{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:0.4rem}
+h1{font-size:26px;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:0.3rem}
+.subtitle{font-size:14px;color:var(--text2);margin-bottom:1.5rem}
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-bottom:1.25rem}
+.tbtn{padding:11px 13px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--bg);cursor:pointer;text-align:left;transition:border-color 0.15s,background 0.15s;width:100%}
+.tbtn:hover{border-color:var(--border2);background:var(--bg2)}
+.tbtn.active{border-color:var(--border2);background:var(--bg2)}
+.ticon{font-size:20px;margin-bottom:5px;display:block}
+.tlabel{font-size:13px;font-weight:600;color:var(--text);display:block}
+.tdesc{font-size:11px;color:var(--text3);margin-top:2px;display:block}
+.constraint-wrap{margin-bottom:1rem}
+.clabel{font-size:12px;color:var(--text2);margin-bottom:6px;display:flex;align-items:center;gap:5px;font-weight:500}
+.cinput{width:100%;padding:9px 13px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);font-size:14px;color:var(--text);font-family:inherit}
+.cinput:focus{outline:2px solid var(--border2);outline-offset:1px}
+.cinput::placeholder{color:var(--text3)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.preset{font-size:12px;padding:4px 10px;border:0.5px solid var(--border);border-radius:20px;color:var(--text2);cursor:pointer;background:var(--bg);transition:all 0.15s}
+.preset:hover{border-color:var(--border2);background:var(--bg2)}
+.preset.on{border-color:var(--border2);background:var(--bg2);color:var(--text)}
+.gen-row{display:flex;gap:8px;margin-bottom:1.5rem}
+.gbtn{flex:1;padding:11px 16px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);cursor:pointer;font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;justify-content:center;gap:7px;transition:background 0.15s;font-family:inherit}
+.gbtn:hover{background:var(--bg2)}
+.gbtn:active{transform:scale(0.98)}
+.card{border:0.5px solid var(--border);border-radius:var(--radius-lg);background:var(--bg);overflow:hidden;margin-bottom:1rem;animation:fadeIn 0.35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.accent{height:3px}
+.cbody{padding:1.25rem 1.5rem}
+.era{font-size:12px;color:var(--text3);margin-bottom:0.75rem}
+.qwrap{position:relative;margin-bottom:0.75rem}
+.qmark{font-size:52px;line-height:1;color:var(--border2);position:absolute;top:-10px;left:-4px;user-select:none;font-family:Georgia,serif;pointer-events:none}
+.qtext{font-size:17px;line-height:1.75;color:var(--text);padding-left:26px;font-family:Georgia,'Noto Serif JP',serif;font-style:italic}
+.qorig{font-size:12px;color:var(--text3);padding-left:26px;margin-top:5px;font-style:italic}
+.qattr{font-size:14px;color:var(--text2);padding-left:26px;margin-top:0.6rem;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:0.6rem;padding-left:26px}
+.tag{font-size:11px;padding:2px 9px;background:var(--bg2);border-radius:10px;color:var(--text3);border:0.5px solid var(--border)}
+.divider{height:0.5px;background:var(--border);margin:1rem 0}
+.slabel{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:0.5rem;font-weight:600}
+.atext{font-size:14px;line-height:1.8;color:var(--text2)}
+.postbox{background:var(--bg2);border-radius:var(--radius);padding:1rem;margin-top:0.5rem;font-size:13px;line-height:1.8;color:var(--text);border:0.5px solid var(--border);white-space:pre-wrap;word-break:break-all}
+.arow{display:flex;gap:8px;margin-top:0.75rem;flex-wrap:wrap}
+.abtn{padding:7px 14px;border:0.5px solid var(--border2);border-radius:var(--radius);background:var(--bg);cursor:pointer;font-size:13px;color:var(--text2);display:flex;align-items:center;gap:5px;transition:background 0.15s;font-family:inherit}
+.abtn:hover{background:var(--bg2)}
+.abtn.ok{color:#1D9E75;border-color:#1D9E75}
+.counter{font-size:12px;color:var(--text3);margin-top:0.5rem;text-align:right}
+.empty{text-align:center;padding:3rem 1rem;color:var(--text3);font-size:14px}
+.emptyicon{font-size:36px;margin-bottom:0.75rem;display:block}
+.hsec{margin-top:1.75rem}
+.hlabel{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:0.75rem;font-weight:600}
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:4px 10px;border:0.5px solid var(--border);border-radius:20px;color:var(--text2);cursor:pointer;background:var(--bg);transition:border-color 0.15s}
+.chip:hover{border-color:var(--border2);color:var(--text)}
+footer{text-align:center;font-size:12px;color:var(--text3);margin-top:3rem;padding-top:1.5rem;border-top:0.5px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="container">
+  <p class="eyebrow">リハビリ管理職に贈る</p>
+  <h1>偉人の言葉ジェネレーター</h1>
+  <p class="subtitle">テーマを選んでボタンを押すだけ。毎回違う偉人の言葉が届きます。</p>
+
+  <div class="theme-grid" id="themeGrid">
+    <button class="tbtn active" data-theme="staffing" onclick="sel(this)">
+      <span class="ticon">👥</span>
+      <span class="tlabel">スタッフ育成</span>
+      <span class="tdesc">部下の成長・指導</span>
+    </button>
+    <button class="tbtn" data-theme="change" onclick="sel(this)">
+      <span class="ticon">🔄</span>
+      <span class="tlabel">変革・改革</span>
+      <span class="tdesc">組織を変える勇気</span>
+    </button>
+    <button class="tbtn" data-theme="data" onclick="sel(this)">
+      <span class="ticon">📊</span>
+      <span class="tlabel">データ活用</span>
+      <span class="tdesc">証拠と説得力</span>
+    </button>
+    <button class="tbtn" data-theme="burnout" onclick="sel(this)">
+      <span class="ticon">🕯️</span>
+      <span class="tlabel">燃え尽き防止</span>
+      <span class="tdesc">自分と仲間を守る</span>
+    </button>
+    <button class="tbtn" data-theme="admin" onclick="sel(this)">
+      <span class="ticon">📋</span>
+      <span class="tlabel">管理・書類</span>
+      <span class="tdesc">煩雑な業務の意義</span>
+    </button>
+    <button class="tbtn" data-theme="leadership" onclick="sel(this)">
+      <span class="ticon">⭐</span>
+      <span class="tlabel">リーダーシップ</span>
+      <span class="tdesc">孤独と決断</span>
+    </button>
+  </div>
+
+  <div class="constraint-wrap">
+    <label class="clabel" for="constraint">🎯 縛り指定（かぶり防止）</label>
+    <input class="cinput" type="text" id="constraint" placeholder="例：女性の偉人、日本人、古代の人物…" maxlength="30">
+    <div class="presets">
+      <button class="preset" onclick="tp(this)" data-val="女性">👩 女性</button>
+      <button class="preset" onclick="tp(this)" data-val="日本人">🇯🇵 日本人</button>
+      <button class="preset" onclick="tp(this)" data-val="古代">🏛️ 古代</button>
+      <button class="preset" onclick="tp(this)" data-val="科学者">🔬 科学者</button>
+      <button class="preset" onclick="tp(this)" data-val="芸術・文学">🎨 芸術・文学</button>
+      <button class="preset" onclick="tp(this)" data-val="スポーツ・武道">🏃 スポーツ</button>
+      <button class="preset" onclick="tp(this)" data-val="医療以外">🚫 医療以外</button>
+      <button class="preset" onclick="tp(this)" data-val="哲学者">💭 哲学者</button>
+    </div>
+  </div>
+
+  <div class="gen-row">
+    <button class="gbtn" onclick="generate()">✨ 今日の言葉を引き出す</button>
+    <button class="gbtn" onclick="rnd()">🎲 ランダム</button>
+  </div>
+
+  <div id="result">
+    <div class="empty">
+      <span class="emptyicon">📖</span>
+      テーマを選んでボタンを押してください
+    </div>
+  </div>
+
+  <div class="hsec" id="hsec" style="display:none">
+    <p class="hlabel">履歴</p>
+    <div class="hchips" id="hchips"></div>
+  </div>
+
+  <footer>
+    リハビリ管理職に贈る偉人の言葉ジェネレーター<br>
+    <span style="font-size:11px">各テーマ10件 × 6テーマ = 60パターン収録</span>
+  </footer>
+</div>
+
+<script>
+const DB = {
+  staffing: [
+    {
+      person:"孔子",era:"紀元前6〜5世紀・思想家・教育者",
+      quote:"人に魚を与えれば一日を生きられる。しかし魚の釣り方を教えれば、その人は一生を生きられる。",
+      orig:"",
+      analysis:"新人PTが患者対応に迷うとき、すぐに「こうしなさい」と答えを渡したくなる。しかし「どう思う？」と問い返すほうが、半年後の臨床力が違う。教えることは知識を消費するのではなく、部下の思考回路に投資することだ。",
+      post:"🎓 孔子の言葉\n\n「魚の釣り方を教えれば、その人は一生を生きられる」\n\n新人に答えを渡し続けると、考える力が育たない。\n「どう思う？」の一言が、半年後の臨床力を変える。\n\n管理職の仕事は、魚を渡すことではなく竿の持ち方を伝えること。\n\n#リハビリ管理職に贈る偉人の一言 #人材育成 #リハビリ管理職",
+      tags:["育成哲学","問いかけ","自立"]
+    },
+    {
+      person:"ピーター・ドラッカー",era:"20世紀・経営学者・マネジメントの父",
+      quote:"人の強みを生かすことが、組織の目的である。弱みを管理することに、マネジメントの本質はない。",
+      orig:"The purpose of an organization is to enable ordinary people to do extraordinary things.",
+      analysis:"スタッフ評価で「できないこと」ばかりに目が向いてしまう。しかし診療報酬に強いスタッフ、患者コミュニケーションが抜群なスタッフ——それぞれの強みを組み合わせることがチームの力になる。弱みの補完より強みの活用。",
+      post:"💡 ドラッカーの言葉\n\n「人の強みを生かすことが、組織の目的である」\n\n「できないこと」ではなく「得意なこと」に目を向けると、チームが変わる。\n診療報酬が得意な人、患者対応が輝く人——それぞれの強みを組み合わせよう。\n\n#リハビリ管理職に贈る偉人の一言 #マネジメント #リハビリ管理職",
+      tags:["強み活用","マネジメント","組織論"]
+    },
+    {
+      person:"マリア・モンテッソーリ",era:"19〜20世紀・教育者・医師",
+      quote:"子どもは教えられることによってではなく、自ら発見することによって成長する。",
+      orig:"The greatest sign of success for a teacher is to be able to say, the children are now working as if I did not exist.",
+      analysis:"リハビリスタッフも同じだ。マニュアル通りに動くスタッフを育てるのか、臨床で考えられる専門職を育てるのか。失敗を怒らず「次どうする？」と問い続ける管理職の姿勢が、スタッフの内発的成長を引き出す。",
+      post:"🌱 モンテッソーリの言葉\n\n「自ら発見することによって、人は成長する」\n\n失敗したスタッフを叱るより「次どうする？」と問いかける。\nその一言が、自分で考えられる臨床家を育てる。\n\n管理職が静かに見守るとき、スタッフは最も成長している。\n\n#リハビリ管理職に贈る偉人の一言 #スタッフ育成 #リハビリ管理職",
+      tags:["自発性","失敗から学ぶ","見守り"]
+    },
+    {
+      person:"吉田松陰",era:"19世紀・思想家・教育者・松下村塾塾主",
+      quote:"夢なき者に理想なし、理想なき者に計画なし、計画なき者に実行なし。",
+      orig:"",
+      analysis:"スタッフが「なんとなく毎日こなしている」状態に気づいたとき、目標設定面談が有効だ。「3年後どんな臨床家になりたい？」という問いから始めると、日々の業務の意味が変わる。夢を語れる職場を管理職が作る。",
+      post:"🔥 吉田松陰の言葉\n\n「夢なき者に理想なし、理想なき者に計画なし」\n\nスタッフが「なんとなく毎日こなしている」と感じたら——\n「3年後どんな臨床家になりたい？」と聞いてみよう。\n\n夢を語れる職場環境を、管理職が作る。\n\n#リハビリ管理職に贈る偉人の一言 #目標設定 #リハビリ管理職",
+      tags:["目標設定","理想","成長支援"]
+    },
+    {
+      person:"ジョン・ウッデン",era:"20世紀・UCLA男子バスケットボール監督",
+      quote:"自分自身のベストを尽くすこと——それが勝利の定義だ。他者との比較に意味はない。",
+      orig:"Success is peace of mind, which is a direct result of self-satisfaction in knowing you made the effort to become the best of which you are capable.",
+      analysis:"スタッフを他のスタッフと比較して評価することは、モチベーションを壊す。昨日の自分より今日の自分が成長しているかを問う文化を育てることが、長期的なチームの底上げにつながる。",
+      post:"🏆 ジョン・ウッデンの言葉\n\n「自分のベストを尽くすこと——それが真の勝利だ」\n\n他のスタッフと比べる評価より、「昨日の自分より成長したか」を問う文化を。\n個人の成長が積み重なれば、チーム全体が底上げされる。\n\n#リハビリ管理職に贈る偉人の一言 #育成 #チームビルディング",
+      tags:["自己成長","比較しない","評価文化"]
+    },
+    {
+      person:"ナイチンゲール",era:"19世紀・看護師・統計学者・医療改革者",
+      quote:"どんな仕事も、それを学ぼうとしない限り、決してうまくできるようにはならない。",
+      orig:"How very little can be done under the spirit of fear.",
+      analysis:"新人が委縮していたら成長は止まる。失敗を責めるのではなく「一緒に振り返ろう」と声をかける文化が、学ぶ意欲を守る。管理職が心理的安全性を作ることが、スタッフの臨床力向上の土台になる。",
+      post:"🕯️ ナイチンゲールの言葉\n\n「学ぼうとしない限り、決して上達しない」\n\n逆を言えば——学ぶ意欲を守ることが管理職の仕事だ。\n失敗を責めるのではなく「一緒に振り返ろう」の一言が、スタッフの成長を守る。\n\n#リハビリ管理職に贈る偉人の一言 #心理的安全性 #スタッフ育成",
+      tags:["学習意欲","心理的安全性","振り返り"]
+    },
+    {
+      person:"渋沢栄一",era:"明治〜大正・実業家・近代日本経済の父",
+      quote:"人を使うには、その長所を用いて短所を用いてはならない。",
+      orig:"",
+      analysis:"担当を決めるとき「誰でもいい」と配置しがちだが、患者コミュニケーションが強いスタッフ、記録が丁寧なスタッフ——それぞれの長所を活かした役割分担がチームの生産性を上げる。長所配置は管理職のセンスだ。",
+      post:"🎌 渋沢栄一の言葉\n\n「人を使うには、その長所を用いよ」\n\n担当配置を「誰でもいい」で決めていないか？\n患者対応が得意な人、書類が正確な人——\n長所を活かした配置が、チームの力を最大化する。\n\n#リハビリ管理職に贈る偉人の一言 #人材配置 #マネジメント",
+      tags:["長所活用","人材配置","マネジメント"]
+    },
+    {
+      person:"デール・カーネギー",era:"20世紀・自己啓発家・人間関係論の権威",
+      quote:"人を動かすには、相手が求めているものを与えることが唯一の方法だ。",
+      orig:"The only way to influence the other fellow is to talk about what he wants and show him how to get it.",
+      analysis:"スタッフに「これをやって」と指示するより「あなたの成長にとって、これはこういう意味がある」と伝えるほうが動く。管理職は命令者ではなく動機づけ者。相手の「なぜやるか」に応えることが育成の核心だ。",
+      post:"🤝 カーネギーの言葉\n\n「人を動かすには、相手が求めているものを与えよ」\n\n「これをやって」より「あなたの成長にとってこういう意味がある」と伝える。\n管理職は命令者ではなく、動機づけ者だ。\n\n#リハビリ管理職に贈る偉人の一言 #動機づけ #人材育成",
+      tags:["動機づけ","コミュニケーション","育成"]
+    },
+    {
+      person:"イチロー",era:"21世紀・プロ野球選手・メジャーリーガー",
+      quote:"小さいことを積み重ねることが、とんでもないところへ行くただひとつの道だと思っています。",
+      orig:"",
+      analysis:"スタッフに「もっと成長してほしい」と思うとき、大きな目標を課しがちだ。しかし毎日のカルテ記録の質を1%上げること、患者一人への声かけを丁寧にすること——小さな積み重ねが1年後に大きな差をつくる。",
+      post:"⚾ イチローの言葉\n\n「小さいことを積み重ねることが、とんでもないところへ行く唯一の道」\n\nスタッフ育成で大きな課題を課す前に——\n今日のカルテ1件を丁寧に、患者への声かけを一つ増やす。\n小さな積み重ねが、1年後の圧倒的な差になる。\n\n#リハビリ管理職に贈る偉人の一言 #継続 #成長",
+      tags:["継続","小さな積み重ね","成長"]
+    },
+    {
+      person:"ソクラテス",era:"紀元前5世紀・古代ギリシャの哲学者",
+      quote:"無知の知——自分が知らないことを知っていることが、知恵の始まりである。",
+      orig:"I know that I know nothing.",
+      analysis:"「わからない」と言えるスタッフは伸びる。管理職自身も「私もわからないから一緒に考えよう」と言える姿勢が、スタッフに学び続ける文化を示す。知ったかぶりをしない管理職が、正直に問える職場をつくる。",
+      post:"🏺 ソクラテスの言葉\n\n「自分が知らないことを知っていることが、知恵の始まりだ」\n\n「わかりません」と言えるスタッフは必ず伸びる。\n管理職自身も「私もわからない、一緒に考えよう」と言える姿勢が、\n学び続ける職場文化をつくる。\n\n#リハビリ管理職に贈る偉人の一言 #謙虚 #学習文化",
+      tags:["謙虚さ","学習文化","心理的安全性"]
+    }
+  ],
+  change: [
+    {
+      person:"マキャベリ",era:"15〜16世紀・政治思想家・君主論の著者",
+      quote:"変革を成し遂げようとする者は、旧体制から利益を得ていたすべての人を敵に回すと覚悟せよ。",
+      orig:"There is nothing more difficult to take in hand, more perilous to conduct, or more uncertain in its success, than to take the lead in introducing a new order of things.",
+      analysis:"リハビリ科の業務フローを変えようとすると、必ず「今まで通りでいい」という声が出る。変革の抵抗は失敗のサインではなく正常反応だ。覚悟を持って進む管理職だけが、組織を本当に変えられる。",
+      post:"⚔️ マキャベリの言葉\n\n「変革を成し遂げる者は、すべての抵抗を覚悟せよ」\n\n業務改善を提案したとき「今まで通りでいい」と言われたら——\nそれは失敗のサインではなく、変化が始まった証拠だ。\n\n抵抗を恐れずに進む者だけが、組織を変えられる。\n\n#リハビリ管理職に贈る偉人の一言 #組織改革 #変革",
+      tags:["変革","抵抗","覚悟"]
+    },
+    {
+      person:"チャールズ・ダーウィン",era:"19世紀・博物学者・進化論の提唱者",
+      quote:"生き残るのは最も強い種でも最も賢い種でもない。変化に最もよく適応した種だ。",
+      orig:"It is not the strongest of the species that survives, nor the most intelligent that survives. It is the one that is the most adaptable to change.",
+      analysis:"診療報酬改定のたびに「また変わった」と嘆くより、「次の改定で何を強化すべきか」を先読みするチームが生き残る。変化を脅威ではなく機会として捉える思考が、リハビリ科の持続可能性を高める。",
+      post:"🦋 ダーウィンの言葉\n\n「生き残るのは、変化に最も適応した種だ」\n\n診療報酬改定のたびに嘆くより、「次の改定で何を強化するか」を考える。\n変化を脅威ではなく機会として捉えるチームが、10年後も輝いている。\n\n#リハビリ管理職に贈る偉人の一言 #適応 #診療報酬",
+      tags:["適応","変化対応","先読み"]
+    },
+    {
+      person:"坂本龍馬",era:"19世紀・幕末の志士・明治維新の立役者",
+      quote:"世の人は我を何とも言わば言え、我がなすことは我のみぞ知る。",
+      orig:"",
+      analysis:"業務改善を提案しても「前例がない」「もう少し様子を見よう」と言われることがある。周囲の評価より、自分が正しいと信じることを粛々と進める覚悟。管理職は時に孤独な先行者でなければならない。",
+      post:"🗡️ 坂本龍馬の言葉\n\n「世の人は我を何とも言わば言え——我がなすことは我のみぞ知る」\n\n「前例がない」「様子を見よう」と言われても。\n正しいと信じることを進める覚悟が、組織を変える。\n\n管理職は時に孤独な先行者でなければならない。\n\n#リハビリ管理職に贈る偉人の一言 #改革 #信念",
+      tags:["信念","孤独な先行者","改革"]
+    },
+    {
+      person:"スティーブ・ジョブズ",era:"20世紀・Apple共同創業者",
+      quote:"現状に満足している人たちに、未来は変えられない。世界を変えるのはいつも「クレイジーな人たち」だ。",
+      orig:"Here's to the crazy ones, the misfits, the rebels, the troublemakers.",
+      analysis:"リハビリ科で「こんな取り組みをしたい」と声を上げるスタッフを、管理職はどう扱うか。「クレイジー」と切り捨てるか、「面白い、やってみよう」と後押しするか。その差がイノベーティブなチームを生む。",
+      post:"🍎 ジョブズの言葉\n\n「世界を変えるのはいつも、クレイジーな人たちだ」\n\n「こんな取り組みをしたい」と言うスタッフを、どう扱うか。\n「前例がない」と切るか、「面白い、やってみよう」と後押しするか。\n\nその差が、10年後のチームの違いになる。\n\n#リハビリ管理職に贈る偉人の一言 #イノベーション #改革",
+      tags:["イノベーション","挑戦","後押し"]
+    },
+    {
+      person:"ウィンストン・チャーチル",era:"20世紀・英国首相・政治家",
+      quote:"成功とは失敗を重ねても情熱を失わない能力のことだ。",
+      orig:"Success is the ability to go from one failure to another with no loss of enthusiasm.",
+      analysis:"業務改善の提案が通らなかったとき、どれだけ早く立ち直れるか。変革は一回で成功しないのが当たり前。諦めずに形を変えて提案し続ける管理職の粘り強さが、最終的に組織を動かす。",
+      post:"🇬🇧 チャーチルの言葉\n\n「成功とは、失敗を重ねても情熱を失わない能力だ」\n\n業務改善の提案が通らなくても、諦めない。\n形を変えて、タイミングを変えて、また提案する。\n\n変革は一回で成功しないのが当たり前。粘り強さが組織を動かす。\n\n#リハビリ管理職に贈る偉人の一言 #粘り強さ #変革",
+      tags:["粘り強さ","失敗","変革"]
+    },
+    {
+      person:"ジョン・コッター",era:"20世紀・ハーバード大学教授・変革管理の権威",
+      quote:"変革の失敗の多くは、危機感が足りないことから始まる。",
+      orig:"The biggest mistake people make when trying to change organizations is to plunge ahead without establishing a high enough sense of urgency.",
+      analysis:"「うちの科は大丈夫」という空気が一番危ない。在宅復帰率の推移、他院との比較データを見せることで、スタッフ全員に「変わらなければ」という当事者意識を生む。変革の前に、まず危機感を共有することだ。",
+      post:"📚 コッターの言葉\n\n「変革の失敗は、危機感が足りないことから始まる」\n\n「うちの科は大丈夫」が一番危ない。\n在宅復帰率のデータ、他院との比較——\n数字で危機感を共有することが、変革の第一歩だ。\n\n#リハビリ管理職に贈る偉人の一言 #組織変革 #データ活用",
+      tags:["危機感","変革プロセス","データ"]
+    },
+    {
+      person:"野口英世",era:"明治〜大正・細菌学者・医師",
+      quote:"困難と障害は、努力する者にとって踏み台に過ぎない。",
+      orig:"",
+      analysis:"EMRの更新、診療報酬改定、人員不足——リハビリ科の管理職は常に障害と向き合う。しかしその困難を一つひとつ乗り越えた経験が、チームの「乗り越えた歴史」になる。困難を誇れるチームは強い。",
+      post:"🔬 野口英世の言葉\n\n「困難と障害は、努力する者にとって踏み台に過ぎない」\n\nEMR更新、診療報酬改定、人員不足——\n次々と来る困難を一つひとつ乗り越えた経験が、\nチームの「誇れる歴史」になる。\n\n困難を誇れるチームは強い。\n\n#リハビリ管理職に贈る偉人の一言 #困難 #チーム",
+      tags:["困難克服","チーム","歴史"]
+    },
+    {
+      person:"エジソン",era:"19〜20世紀・発明家",
+      quote:"私は失敗したことがない。ただ、1万通りのうまくいかない方法を発見しただけだ。",
+      orig:"I have not failed. I've just found 10,000 ways that won't work.",
+      analysis:"新しい業務フローを試して「うまくいかなかった」のは失敗ではなく、「この方法ではない」という発見だ。管理職がその姿勢を言葉にして示すことで、スタッフも挑戦を恐れなくなる。",
+      post:"💡 エジソンの言葉\n\n「私は失敗したことがない——うまくいかない方法を発見しただけだ」\n\n新しい業務フローが「うまくいかなかった」のは、失敗ではない。\n「この方法ではない」という発見だ。\n\nその言葉をスタッフに伝えると、挑戦する文化が育つ。\n\n#リハビリ管理職に贈る偉人の一言 #挑戦 #失敗",
+      tags:["挑戦","失敗の再定義","改革文化"]
+    },
+    {
+      person:"マハトマ・ガンジー",era:"20世紀・インド独立運動の指導者",
+      quote:"あなた自身が変化でありなさい——あなたが世界に見たいと思う変化の。",
+      orig:"Be the change you wish to see in the world.",
+      analysis:"「上が変わらないと変わらない」は半分本当で半分言い訳だ。管理職が自ら定時退勤し、有休を取り、新しい取り組みを試す姿を見せることが、チームの変化を引き起こす最も確実な方法だ。",
+      post:"🕊️ ガンジーの言葉\n\n「あなた自身が、世界に見たい変化でありなさい」\n\n「上が変わらないと変わらない」は半分言い訳だ。\n管理職が自ら定時で帰り、有休を取り、新しいことを試す。\n\nその背中が、チームの変化を引き起こす。\n\n#リハビリ管理職に贈る偉人の一言 #変革 #背中で語る",
+      tags:["自己変革","背中で語る","実行"]
+    },
+    {
+      person:"老子",era:"紀元前6世紀・道教の思想家",
+      quote:"千里の道も一歩から始まる。",
+      orig:"A journey of a thousand miles begins with a single step.",
+      analysis:"組織改革は大掛かりに見えて、最初の一手は小さい。カルテ記録のフォーマットを一つ変える、朝のミーティングを5分短縮する——小さな変化を積み重ねることが、1年後に別の組織を作っている。",
+      post:"☯️ 老子の言葉\n\n「千里の道も一歩から始まる」\n\n組織改革は大掛かりに見えて、最初の一手は小さい。\nカルテ記録を一つ変える、会議を5分短縮する——\n\n小さな変化を積み重ねることが、1年後に別の組織を作る。\n\n#リハビリ管理職に贈る偉人の一言 #組織改革 #一歩",
+      tags:["小さな一歩","継続","変革"]
+    }
+  ],
+  data: [
+    {
+      person:"北里柴三郎",era:"明治〜大正・細菌学者・日本の細菌学の父",
+      quote:"事実は雄弁である。観察と記録を積み重ねることで、はじめて真実は姿を現す。",
+      orig:"",
+      analysis:"「うちのスタッフは頑張っています」は誠意だが、会議室では通らない。単位数・在宅復帰率・重症度別実績を積み上げてこそ、経営層を動かす言葉になる。現場感覚は羅針盤、数字は地図。両方あって航路が決まる。",
+      post:"🔬 北里柴三郎の言葉\n\n「事実は雄弁である」\n\n「スタッフは頑張っています」——その言葉に嘘はない。\nでも会議室で通じるのは、データだけだ。\n\n単位数・在宅復帰率・重症度別実績。\n積み上げた数字が、現場の声を代弁する。\n\n#リハビリ管理職に贈る偉人の一言 #データ活用 #リハビリ管理職",
+      tags:["データ","根拠","説得"]
+    },
+    {
+      person:"フローレンス・ナイチンゲール",era:"19世紀・看護師・統計学者・医療改革者",
+      quote:"統計とは、神の意志を測る方法である。データなき議論は、暗闇の中の議論だ。",
+      orig:"To understand God's thoughts we must study statistics, for these are the measure of His purpose.",
+      analysis:"ナイチンゲールは看護師であると同時に世界初の統計グラフを作った人物だ。リハビリ科でも「感覚でいい」ではなく、アウトカムデータを可視化することが患者ケアと経営の両方を改善する武器になる。",
+      post:"📊 ナイチンゲールの言葉\n\n「データなき議論は、暗闇の中の議論だ」\n\nナイチンゲールは世界初の統計グラフを作った統計学者でもあった。\n「感覚でいい」をやめてアウトカムデータを可視化すると、\n患者ケアも経営説明も変わる。\n\n#リハビリ管理職に贈る偉人の一言 #統計 #データ活用",
+      tags:["統計","可視化","根拠"]
+    },
+    {
+      person:"W・エドワーズ・デミング",era:"20世紀・統計学者・品質管理の父",
+      quote:"測定できないものは、管理できない。管理できないものは、改善できない。",
+      orig:"In God we trust; all others must bring data.",
+      analysis:"リハビリ科の「なんとなくうまくいっている」は危険信号だ。単位数・キャンセル率・FIMゲイン——測定する項目を決めるだけで、改善すべき課題が自ずと見えてくる。管理職の最初の仕事は「測る仕組み」を作ることだ。",
+      post:"📈 デミングの言葉\n\n「測定できないものは、管理できない」\n\n「なんとなくうまくいっている」は危険信号。\n単位数・キャンセル率・FIMゲイン——\n測定する項目を決めるだけで、課題が見えてくる。\n\n管理職の最初の仕事は「測る仕組み」を作ることだ。\n\n#リハビリ管理職に贈る偉人の一言 #品質管理 #データ",
+      tags:["測定","品質管理","改善"]
+    },
+    {
+      person:"ガリレオ・ガリレイ",era:"16〜17世紀・物理学者・天文学者",
+      quote:"測定できるものを測定せよ。測定できないものは、測定できるようにせよ。",
+      orig:"Measure what is measurable, and make measurable what is not so.",
+      analysis:"「患者満足度」は測りにくい——しかしアンケート、クレーム件数、再利用率で代替指標を作ることができる。管理職は「測れない」で諦めず、測れる形に変換する工夫をすることが、データ活用の第一歩だ。",
+      post:"🔭 ガリレオの言葉\n\n「測定できないものは、測定できるようにせよ」\n\n「患者満足度は測れない」——でも本当にそうか？\nアンケート、クレーム件数、再利用率で代替指標が作れる。\n\n「測れない」で諦めず、測れる形に変換する工夫が管理職の腕の見せどころ。\n\n#リハビリ管理職に贈る偉人の一言 #指標設計 #データ",
+      tags:["指標設計","可視化","工夫"]
+    },
+    {
+      person:"ピーター・ドラッカー",era:"20世紀・経営学者・マネジメントの父",
+      quote:"重要なことは、正しい答えを見つけることではない。正しい問いを立てることだ。",
+      orig:"The most important thing in communication is to hear what isn't being said.",
+      analysis:"データを集める前に「何を知りたいか」を明確にすることが大事だ。在宅復帰率が低いのはなぜか——退院調整の遅れ？訓練量の不足？問いの立て方次第で、集めるべきデータが変わる。",
+      post:"💡 ドラッカーの言葉\n\n「重要なのは正しい答えではなく、正しい問いを立てることだ」\n\n在宅復帰率が低い——それはなぜか？\n退院調整の遅れ？訓練量の不足？家族支援の問題？\n\n問いの立て方次第で、集めるべきデータが変わる。\n\n#リハビリ管理職に贈る偉人の一言 #問い #データ分析",
+      tags:["問いを立てる","データ分析","課題設定"]
+    },
+    {
+      person:"福澤諭吉",era:"明治・思想家・教育者・慶應義塾創設者",
+      quote:"数字は嘘をつかない。しかし数字を読む人間は、時に都合よく解釈する。",
+      orig:"",
+      analysis:"人員配置の妥当性を示すとき、分母をどこに置くかで見え方が変わる。データを示す管理職は「この数字の意味はこうです」と解釈まで責任を持つことが信頼につながる。数字の正直な読み方が管理職の誠実さだ。",
+      post:"📚 福澤諭吉の言葉\n\n「数字は嘘をつかない——しかし人間は都合よく解釈する」\n\nデータを示すとき、解釈まで責任を持つ。\n「この数字の意味はこういうことです」と言える管理職が信頼される。\n\n数字の正直な読み方が、管理職の誠実さだ。\n\n#リハビリ管理職に贈る偉人の一言 #データリテラシー #誠実さ",
+      tags:["データリテラシー","誠実さ","解釈"]
+    },
+    {
+      person:"エイブラハム・リンカーン",era:"19世紀・第16代アメリカ大統領",
+      quote:"6時間で木を切り倒せと言われたら、私は最初の4時間を斧を研ぐことに使う。",
+      orig:"Give me six hours to chop down a tree and I will spend the first four sharpening the axe.",
+      analysis:"データ集計を始める前に、集計の仕組みを整えることに時間をかけるべきだ。ExcelフォーマットやEMRの入力ルールを標準化することが「斧を研ぐ」こと。準備に投資した時間が、後の分析を何倍も速くする。",
+      post:"🪓 リンカーンの言葉\n\n「6時間で木を切り倒せと言われたら、最初の4時間を斧を研ぐことに使う」\n\nデータ集計の前に、集計の仕組みを整える。\nExcelフォーマット・EMR入力ルールの標準化——\n\n準備に投資した時間が、後の分析を何倍も速くする。\n\n#リハビリ管理職に贈る偉人の一言 #準備 #データ整備",
+      tags:["準備","仕組み作り","効率化"]
+    },
+    {
+      person:"アリストテレス",era:"紀元前4世紀・古代ギリシャの哲学者",
+      quote:"優れた判断は、経験から生まれる。経験は、誤った判断から生まれる。",
+      orig:"",
+      analysis:"データだけが判断の根拠ではない。長年の現場経験から生まれる「この患者は退院が近い」という直感も重要だ。データと経験知を統合する管理職が、最も信頼される意思決定者になる。",
+      post:"🏺 アリストテレスの言葉\n\n「優れた判断は経験から、経験は誤りから生まれる」\n\nデータだけが全てではない。\n「この患者は退院が近い」という現場の直感も、積み上げた経験知だ。\n\nデータと経験を統合できる管理職が、最も信頼される。\n\n#リハビリ管理職に贈る偉人の一言 #経験知 #データと直感",
+      tags:["経験知","データと直感","統合的判断"]
+    },
+    {
+      person:"湯川秀樹",era:"20世紀・物理学者・日本初のノーベル賞受賞者",
+      quote:"事実をよく観察せよ。そして観察した事実を、既存の理論に当てはめようとするな。",
+      orig:"",
+      analysis:"FIMスコアの推移が理論通りでないとき、「例外」と片付けず「なぜこの患者は違うのか」を掘り下げることが新しい知見を生む。データを既存の枠に収めようとせず、事実から学ぶ姿勢が臨床を進化させる。",
+      post:"⚛️ 湯川秀樹の言葉\n\n「事実をよく観察せよ——既存の理論に当てはめようとするな」\n\nFIMスコアが理論通りでない患者を「例外」と片付けないこと。\n「なぜこの患者は違うのか」を掘り下げることが、\n新しい臨床の知見を生む。\n\n#リハビリ管理職に贈る偉人の一言 #観察 #臨床研究",
+      tags:["観察","新知見","臨床研究"]
+    },
+    {
+      person:"ジョン・チューキー",era:"20世紀・統計学者・探索的データ分析の父",
+      quote:"おおよそ正しい答えは、厳密に間違った答えよりずっと価値がある。",
+      orig:"An approximate answer to the right problem is worth a great deal more than an exact answer to an approximate problem.",
+      analysis:"完璧なデータが揃うまで待っていては判断が遅れる。今ある数字で「だいたいこの方向」と判断し動き始めることの価値を管理職は理解すべきだ。完璧主義がデータ活用の最大の敵になることがある。",
+      post:"📉 チューキーの言葉\n\n「おおよそ正しい答えは、厳密に間違った答えよりずっと価値がある」\n\n完璧なデータが揃うまで待っていると、判断が遅れる。\n今ある数字で「だいたいこの方向」と動き始める勇気も必要だ。\n\n完璧主義がデータ活用の最大の敵になる。\n\n#リハビリ管理職に贈る偉人の一言 #意思決定 #データ活用",
+      tags:["意思決定","完璧主義","行動"]
+    }
+  ],
+  burnout: [
+    {
+      person:"老子",era:"紀元前6世紀・道教の思想家",
+      quote:"満たされた器は何も受け取れない。休むことは、また満たされるための行いである。",
+      orig:"為学日益、為道日損。",
+      analysis:"毎日20単位をこなし残業も厭わないスタッフほど、ある日突然「もう限界です」と言う。器が空になってから休むのでは遅い。管理職が「休む文化」を制度ではなく空気として作れるかどうか。有休を笑顔で送り出せているか。",
+      post:"☯️ 老子の言葉\n\n「空の器だけが、新たに満たされる」\n\n毎日全力のスタッフが、ある日突然折れる——\nその前に気づけるのが、管理職の目だ。\n\n休むことは怠けじゃない。また満たされるための、プロの習慣。\n有休を取るスタッフを、今日も笑顔で送り出せていますか？\n\n#リハビリ管理職に贈る偉人の一言 #バーンアウト予防 #セルフケア",
+      tags:["休息","セルフケア","文化"]
+    },
+    {
+      person:"ナイチンゲール",era:"19世紀・看護師・統計学者・医療改革者",
+      quote:"自分自身を燃やし尽くしてしまっては、他者を照らす光にはなれない。",
+      orig:"",
+      analysis:"残業が続くスタッフの「大丈夫です」は要注意サインかもしれない。管理職が率先して定時に帰る背中を見せることが、チーム全体の「休んでいい」という文化をつくる。自分を守ることは、患者を守ることと同義だ。",
+      post:"🕯️ ナイチンゲールの言葉\n\n「燃え尽きた灯台は、船を導けない」\n\nスタッフの「平気です」に潜むSOSを見逃さないために——\n管理職が先に帰る。先に休む。先に弱音を言う。\n\nセルフケアは自己満足じゃない。チームを守るための管理職の仕事だ。\n\n#リハビリ管理職に贈る偉人の一言 #バーンアウト予防 #リハビリ管理職",
+      tags:["バーンアウト","灯台","文化"]
+    },
+    {
+      person:"マルクス・アウレリウス",era:"2世紀・ローマ皇帝・哲学者",
+      quote:"あなたは自分自身の内側に引きこもる権利を常に持っている。人間の魂は、静寂の中でこそ充電される。",
+      orig:"Confine yourself to the present.",
+      analysis:"多職種カンファレンス、突発的な相談、書類の山——管理職の時間は常に他者に奪われる。意図的に「考える時間」を確保することが、燃え尽きを防ぎ質の高い意思決定を維持する。静かな時間は贅沢ではなく必需品だ。",
+      post:"🏛️ マルクス・アウレリウスの言葉\n\n「魂は、静寂の中でこそ充電される」\n\nカンファ・相談・書類——管理職の時間は常に奪われる。\n意図的に「考える時間」を確保することが、\n燃え尽きを防ぎ、質の高い決断を守る。\n\n静かな時間は贅沢ではなく、必需品だ。\n\n#リハビリ管理職に贈る偉人の一言 #セルフケア #思考時間",
+      tags:["静寂","思考時間","充電"]
+    },
+    {
+      person:"河合隼雄",era:"20世紀・心理学者・文化庁長官",
+      quote:"疲れたと感じたとき、それはあなたが本当に頑張ってきた証拠である。",
+      orig:"",
+      analysis:"「疲れた」と言えないスタッフが多い職場は危険だ。管理職が「最近どう？」と問いかけ、「疲れた」「しんどい」を受け取れる関係性を作ることが早期介入につながる。疲労は弱さではなく、働いた証だと伝えよう。",
+      post:"🌸 河合隼雄の言葉\n\n「疲れたと感じるのは、本当に頑張ってきた証拠だ」\n\n「疲れた」と言えないスタッフが多い職場は危険信号。\n「最近どう？」と問いかけ、疲労を受け取れる関係性を作ること。\n\n疲れは弱さではない。働いた証だ。\n\n#リハビリ管理職に贈る偉人の一言 #メンタルヘルス #職場環境",
+      tags:["疲労","受け取る","早期介入"]
+    },
+    {
+      person:"モハンダス・ガンジー",era:"20世紀・インド独立運動の指導者",
+      quote:"自分を見失うほど誰かに奉仕することは、奉仕ではなく自己破壊だ。",
+      orig:"",
+      analysis:"患者のために全力を尽くすことはリハビリ職の誇りだ。しかし自分のメンタルを犠牲にした「奉仕」は長続きしない。適切な距離感と境界線を持つことが、長く働き続けるための専門職の姿勢だと管理職は伝えるべきだ。",
+      post:"🕊️ ガンジーの言葉\n\n「自分を見失うほどの奉仕は、奉仕ではなく自己破壊だ」\n\n患者のために全力を尽くすのはリハビリ職の誇り。\nでも自分を犠牲にした奉仕は長続きしない。\n\n適切な距離感と境界線を持つことが、長く働き続けるプロの姿勢だ。\n\n#リハビリ管理職に贈る偉人の一言 #バーンアウト #境界線",
+      tags:["境界線","持続可能性","専門職"]
+    },
+    {
+      person:"ヴィクトール・フランクル",era:"20世紀・精神科医・ホロコースト生還者",
+      quote:"どんな状況においても、最後に残る自由は、自分の態度を選ぶ自由である。",
+      orig:"Everything can be taken from a man but one thing: the last of the human freedoms—to choose one's attitude in any given set of circumstances.",
+      analysis:"過酷な労働環境でも、「この仕事に意味がある」と感じられるかどうかが燃え尽きを防ぐ。管理職が仕事の意義を言葉にして伝え続けることが、スタッフの内発的動機を守る最も根本的なアプローチだ。",
+      post:"✡️ フランクルの言葉\n\n「どんな状況でも、自分の態度を選ぶ自由は残る」\n\n過酷な状況でも「この仕事に意味がある」と感じられるかどうかが、\n燃え尽きを防ぐ最後の砦だ。\n\n管理職は仕事の意義を言葉にして、伝え続けよう。\n\n#リハビリ管理職に贈る偉人の一言 #意味 #バーンアウト予防",
+      tags:["意義","内発的動機","態度"]
+    },
+    {
+      person:"ヒポクラテス",era:"紀元前5〜4世紀・医学の父",
+      quote:"まず医師自身が健康でなければならない。病める者を癒す者が、自ら病んでいてはならない。",
+      orig:"Primum non nocere. (First, do no harm.)",
+      analysis:"「自分のことは後回し」が美徳とされがちな医療職だが、倒れた管理職はチームを守れない。年1回の健診だけでなく、睡眠・食事・運動を自ら意識し、スタッフに「管理職が健康でいることの重要性」を背中で示すことだ。",
+      post:"🏺 ヒポクラテスの言葉\n\n「病める者を癒す者が、自ら病んでいてはならない」\n\n「自分のことは後回し」が美徳に見えても——\n倒れた管理職は、チームを守れない。\n\n管理職が健康でいることは、自分のためではなくチームのためだ。\n\n#リハビリ管理職に贈る偉人の一言 #セルフケア #健康管理",
+      tags:["健康管理","自己管理","チームを守る"]
+    },
+    {
+      person:"松下幸之助",era:"20世紀・実業家・パナソニック創業者",
+      quote:"よく働くためには、よく遊び、よく休まなければならない。",
+      orig:"",
+      analysis:"有休取得率、残業時間——これらは単なる数字ではなく、チームの健康指標だ。管理職が「休むことは生産性への投資」と言語化し、有休を積極的に促す環境づくりが、長期的なチームパフォーマンスを高める。",
+      post:"💡 松下幸之助の言葉\n\n「よく働くためには、よく遊び、よく休まなければならない」\n\n有休取得率・残業時間は、チームの健康指標だ。\n「休むことは生産性への投資」と言語化して、\n管理職が積極的に休暇を促す環境をつくろう。\n\n#リハビリ管理職に贈る偉人の一言 #有休 #職場環境",
+      tags:["有休","生産性","職場環境"]
+    },
+    {
+      person:"アルベルト・シュヴァイツァー",era:"20世紀・医師・神学者・ノーベル平和賞受賞者",
+      quote:"誰もが疲弊することなく善を行い続けるためには、自己を大切にすることを学ばねばならない。",
+      orig:"",
+      analysis:"医療・福祉職は「人のため」を動機に働く。だからこそ自分への投資を後回しにしやすい。管理職が「自分を大切にすることが患者を大切にすることにつながる」と繰り返し伝えることが、チームの持続可能な働き方を守る。",
+      post:"🌿 シュヴァイツァーの言葉\n\n「疲弊することなく善を行い続けるには、自己を大切にすることを学べ」\n\n「人のため」を動機に働くリハビリ職だからこそ、\n自分への投資を後回しにしやすい。\n\n自分を大切にすることが、患者を大切にすることにつながる。\n\n#リハビリ管理職に贈る偉人の一言 #自己投資 #セルフケア",
+      tags:["自己投資","持続可能","善行"]
+    },
+    {
+      person:"宮沢賢治",era:"明治〜昭和・詩人・作家",
+      quote:"雨にも負けず、風にも負けず——しかし自分を無くしてまで、そうある必要はない。",
+      orig:"雨ニモマケズ 風ニモマケズ",
+      analysis:"「雨にも負けず」は理想だが、壊れるまで頑張ることを賞賛する文化は危険だ。「頑張れない日があってもいい」と言える管理職が、スタッフに安全な着地点を用意する。強さと脆さの両方を認める職場が本物の強さを持つ。",
+      post:"🌾 宮沢賢治の言葉を借りて\n\n「雨にも負けず——しかし自分を無くしてまで、そうある必要はない」\n\n「頑張れない日があってもいい」と言える管理職が、\nスタッフに安全な着地点を用意する。\n\n強さと脆さの両方を認める職場が、本物の強さを持つ。\n\n#リハビリ管理職に贈る偉人の一言 #心理的安全性 #バーンアウト",
+      tags:["脆さ","安全な着地点","心理的安全性"]
+    }
+  ],
+  admin: [
+    {
+      person:"マックス・ウェーバー",era:"19〜20世紀・社会学者・官僚制論の提唱者",
+      quote:"記録と文書は、組織が記憶を持つための唯一の方法だ。",
+      orig:"Bureaucracy is the means of carrying community action over into rationally ordered societal action.",
+      analysis:"診療録・リハビリ計画書・総合実施計画書——「また書類か」と思う日もある。しかしこれらはチームの思考の記録であり、患者の回復の証でもある。書類仕事を「組織の記憶を作る行為」と捉え直すと、意味が変わる。",
+      post:"📚 ウェーバーの言葉\n\n「記録と文書は、組織が記憶を持つための唯一の方法だ」\n\n「また書類か」と思う日もある。\nでも診療録・リハビリ計画書は、患者の回復の証であり、\nチームの思考の記録だ。\n\n書類仕事を「組織の記憶を作る行為」と捉え直そう。\n\n#リハビリ管理職に贈る偉人の一言 #書類 #意義",
+      tags:["記録","意義の再定義","組織の記憶"]
+    },
+    {
+      person:"ベンジャミン・フランクリン",era:"18世紀・政治家・発明家・アメリカ建国の父",
+      quote:"1時間の怠惰は、睡眠から盗まれた1時間ではなく、生産から盗まれた1時間だ。",
+      orig:"Lost time is never found again.",
+      analysis:"診療報酬請求の締め切り、書類の提出期限——「後でまとめて」がミスを生む。毎日少しずつ処理する習慣を作ることが、月末の混乱を防ぎ、ミスによる返戻リスクを下げる。時間管理は患者安全にも直結している。",
+      post:"🦅 フランクリンの言葉\n\n「失った時間は、二度と取り戻せない」\n\n診療報酬の請求・書類の提出——「後でまとめて」がミスを生む。\n毎日少しずつ処理する習慣が、月末の混乱と返戻リスクを防ぐ。\n\n時間管理は、患者安全にも直結している。\n\n#リハビリ管理職に贈る偉人の一言 #時間管理 #診療報酬",
+      tags:["時間管理","返戻防止","習慣"]
+    },
+    {
+      person:"カント",era:"18世紀・哲学者・純粋理性批判の著者",
+      quote:"規則は面倒なものだ。しかし規則なき自由は、混乱に終わる。",
+      orig:"Rules without freedom is tyranny; freedom without rules is chaos.",
+      analysis:"「書類のルールが多すぎる」という声はどの職場にもある。しかしルールは誰かを守るために存在する。診療報酬の算定ルールは患者と施設を守るためのものだと理解することで、守る動機が変わる。",
+      post:"🎓 カントの言葉\n\n「規則なき自由は、混乱に終わる」\n\n「書類のルールが多すぎる」——その気持ちはわかる。\nでも算定ルールは、患者と施設を守るために存在する。\n\n守る理由がわかると、守る動機が変わる。\n\n#リハビリ管理職に贈る偉人の一言 #診療報酬 #ルールの意義",
+      tags:["ルール","診療報酬","意義の理解"]
+    },
+    {
+      person:"デミング",era:"20世紀・統計学者・品質管理の父",
+      quote:"悪い結果の94%はシステムの問題であり、人の問題ではない。",
+      orig:"94% of problems in business are systems-driven and only 6% are people-driven.",
+      analysis:"書類ミスが続くとき「なぜちゃんとやらないんだ」と個人を責めたくなる。しかし多くの場合、チェックリストやフォーマットの設計に問題がある。管理職はミスを人の問題ではなく仕組みの問題として捉え直すことが改善への近道だ。",
+      post:"📊 デミングの言葉\n\n「問題の94%はシステムの問題であり、人の問題ではない」\n\n書類ミスが続くとき、個人を責める前に——\nチェックリストのフォーマット、確認の仕組みを見直す。\n\nミスは「仕組みの問題」として捉えることが、改善への近道だ。\n\n#リハビリ管理職に贈る偉人の一言 #業務改善 #仕組み",
+      tags:["仕組み","業務改善","ミス対策"]
+    },
+    {
+      person:"二宮尊徳",era:"江戸〜明治・農政家・思想家",
+      quote:"積小為大——小さいことをこつこつと積み重ねることが、大きな成果を生む。",
+      orig:"",
+      analysis:"毎日の記録入力、月次の集計、定期的な計画書の更新——地味な管理業務の積み重ねが、監査や評価の際に「見える力」になる。コツコツ積み重ねた書類が、部署の実績を守る盾になる。",
+      post:"🌾 二宮尊徳の言葉\n\n「積小為大——小さいことの積み重ねが、大きな成果を生む」\n\n毎日の記録入力、月次の集計、計画書の更新——\n地味な管理業務の積み重ねが、監査・評価のときに「見える力」になる。\n\nコツコツ積み重ねた書類が、部署を守る盾になる。\n\n#リハビリ管理職に贈る偉人の一言 #書類管理 #積み重ね",
+      tags:["積み重ね","記録","備え"]
+    },
+    {
+      person:"大岡忠相",era:"江戸時代・町奉行・法制度の整備者",
+      quote:"法は人を縛るためにあるのではなく、人を守るためにある。",
+      orig:"",
+      analysis:"診療報酬の算定基準を「縛り」として捉えるか「患者と施設を守る仕組み」として捉えるかで、スタッフの書類への向き合い方が変わる。管理職が「このルールは誰を守っているか」を説明できると、チームの理解が深まる。",
+      post:"⚖️ 大岡忠相の言葉\n\n「法は人を縛るためにあるのではなく、人を守るためにある」\n\n診療報酬の算定基準——縛りとして捉えるか、守る仕組みとして捉えるか。\n「このルールは患者と施設を守っている」と伝えられると、\nスタッフの書類への向き合い方が変わる。\n\n#リハビリ管理職に贈る偉人の一言 #診療報酬 #ルールの意義",
+      tags:["ルール","診療報酬","説明責任"]
+    },
+    {
+      person:"アダム・スミス",era:"18世紀・経済学者・国富論の著者",
+      quote:"分業は生産性を高める。しかし分業の前に、何を生産するかを明確にせよ。",
+      orig:"The division of labour is limited by the extent of the market.",
+      analysis:"書類仕事を誰がどこまでやるかを明確にすることが、チーム全体の負担を減らす。計画書はリーダーが、記録は担当者が、集計は管理職が——役割の明確化が、誰かに偏った書類業務の負担を解消する。",
+      post:"📖 アダム・スミスの言葉\n\n「分業は生産性を高める——しかし分業の前に、何を生産するかを明確にせよ」\n\n書類仕事を「誰がどこまで」担当するかを明確に。\n計画書はリーダー、記録は担当者、集計は管理職——\n役割の明確化が、偏った書類負担を解消する。\n\n#リハビリ管理職に贈る偉人の一言 #役割分担 #業務効率",
+      tags:["役割分担","業務効率","チーム"]
+    },
+    {
+      person:"中江兆民",era:"明治・思想家・自由民権運動の指導者",
+      quote:"記録を残すことは、未来への責任である。",
+      orig:"",
+      analysis:"リハビリ記録は今の患者のためだけでなく、退院後の在宅支援者や次の入院時の医療者への引き継ぎでもある。「未来の誰かが読む」という意識で書くと、記録の質が変わる。書類は時間を超えたコミュニケーションだ。",
+      post:"🖋️ 中江兆民の言葉\n\n「記録を残すことは、未来への責任である」\n\nリハビリ記録は今の患者のためだけでなく、\n退院後の在宅支援者、次の入院時の医療者への引き継ぎでもある。\n\n「未来の誰かが読む」意識が、記録の質を変える。\n\n#リハビリ管理職に贈る偉人の一言 #記録の意義 #引き継ぎ",
+      tags:["記録の意義","引き継ぎ","未来への責任"]
+    },
+    {
+      person:"レオナルド・ダ・ヴィンチ",era:"15〜16世紀・芸術家・科学者・発明家",
+      quote:"細部への注意が、傑作を生む。",
+      orig:"Details make perfection, and perfection is not a detail.",
+      analysis:"診療報酬の算定ミスは「細部の見落とし」から起きることが多い。日付の記入漏れ、サインの位置、計画書の更新頻度——小さなミスが返戻や指摘につながる。細部への注意が、チームを守る。",
+      post:"🎨 ダ・ヴィンチの言葉\n\n「細部への注意が、傑作を生む」\n\n診療報酬のミスは「細部の見落とし」から起きる。\n日付の記入漏れ、サインの位置、計画書の更新頻度——\n\n小さなミスが返戻や指摘につながる。細部への注意がチームを守る。\n\n#リハビリ管理職に贈る偉人の一言 #細部 #算定ミス防止",
+      tags:["細部","算定ミス防止","丁寧さ"]
+    },
+    {
+      person:"マックス・プランク",era:"19〜20世紀・物理学者・量子論の父",
+      quote:"新しい真実は、反対者が納得することによってではなく、反対者が亡くなることによって受け入れられる。",
+      orig:"A new scientific truth does not triumph by convincing its opponents, but rather because its opponents eventually die.",
+      analysis:"電子カルテへの移行、新しい書類様式の導入——「前の方がよかった」という声は必ず出る。管理職は全員の納得を待つより、丁寧に説明しながら着実に移行を進めることが組織全体のためになる。変化への抵抗は時間が解決することもある。",
+      post:"⚛️ プランクの言葉\n\n「新しい真実は、反対者が亡くなることで受け入れられる」\n\n電子カルテ移行・新書類様式——「前の方がよかった」は必ず出る。\n全員の納得を待たず、丁寧に説明しながら着実に進める。\n\n変化への抵抗は、時間が解決することもある。\n\n#リハビリ管理職に贈る偉人の一言 #変化管理 #DX",
+      tags:["変化管理","DX","抵抗"]
+    }
+  ],
+  leadership: [
+    {
+      person:"ウィンストン・チャーチル",era:"20世紀・英国首相・政治家",
+      quote:"代償を払ってでも正しいことをする覚悟がないリーダーは、やがて間違ったことをする覚悟すら失う。",
+      orig:"The price of greatness is responsibility.",
+      analysis:"人員配置の見直しや問題行動のあるスタッフへの注意など、「言いにくいけれど言わなければならない」場面が管理職には必ずある。そのとき感じる胃の重さこそ、責任を引き受けている証拠だ。孤独な決断の積み重ねが最大の誠実さになる。",
+      post:"🪨 チャーチルの言葉\n\n「正しいことをする覚悟が、リーダーをリーダーたらしめる」\n\n言いにくいことを言える人が、チームを守れる。\n嫌われる勇気より、逃げない覚悟。\n\n管理職の孤独は、責任を背負っている証だ。その重さを、誇っていい。\n\n#リハビリ管理職に贈る偉人の一言 #リーダーシップ #孤独",
+      tags:["覚悟","孤独","決断"]
+    },
+    {
+      person:"エイブラハム・リンカーン",era:"19世紀・第16代アメリカ大統領",
+      quote:"すべての人を幸せにすることはできない。しかし、正しいことをすることはできる。",
+      orig:"You can fool all the people some of the time, and some of the people all the time, but you cannot fool all the people all the time.",
+      analysis:"スタッフ全員に好かれようとする管理職は、長期的に誰の信頼も得られない。公平な評価と毅然とした判断が、最終的にチームを安定させる。「好かれること」より「信頼されること」を目指すのが管理職の本質だ。",
+      post:"🎩 リンカーンの言葉\n\n「全員を幸せにはできない——しかし正しいことはできる」\n\n全員に好かれようとする管理職は、誰の信頼も得られない。\n公平な評価と毅然とした判断が、最終的にチームを安定させる。\n\n「好かれること」より「信頼されること」を目指そう。\n\n#リハビリ管理職に贈る偉人の一言 #信頼 #公平",
+      tags:["信頼","公平性","毅然"]
+    },
+    {
+      person:"孫子",era:"紀元前6〜5世紀・軍事思想家・孫子の兵法の著者",
+      quote:"彼を知り己を知れば、百戦して危うからず。",
+      orig:"If you know the enemy and know yourself, you need not fear the result of a hundred battles.",
+      analysis:"他部署との予算交渉、院内での部署間連携——相手の優先事項と自部署の強みを把握してから臨む管理職は強い。「リハビリ科が病院にとっての強み」を数字で示せると、交渉の場で圧倒的に有利になる。",
+      post:"⚔️ 孫子の言葉\n\n「彼を知り己を知れば、百戦して危うからず」\n\n他部署との予算交渉——相手の優先事項と自部署の強みを把握してから臨む。\nリハビリ科の価値を数字で示せると、交渉の場で圧倒的に有利になる。\n\n知ることが、勝つことだ。\n\n#リハビリ管理職に贈る偉人の一言 #交渉 #戦略",
+      tags:["戦略","交渉","自己認識"]
+    },
+    {
+      person:"ネルソン・マンデラ",era:"20世紀・南アフリカ大統領・人権活動家",
+      quote:"リーダーとは、希望を広める人のことだ。",
+      orig:"A good leader can engage in a debate frankly and thoroughly, knowing that at the end he and the other side must be closer, and thus emerge stronger.",
+      analysis:"診療報酬改定のたびに「大変だ、どうする」という空気が流れる。そのとき管理職が「大変だが、こう乗り越える」と希望を示せるかどうかがチームの踏ん張りを決める。不安を共有するだけでなく、展望を語ることがリーダーの役割だ。",
+      post:"✊ マンデラの言葉\n\n「リーダーとは、希望を広める人のことだ」\n\n診療報酬改定のたびに「大変だ」という空気が流れる。\nそのとき「大変だが、こう乗り越える」と希望を示せるかどうか。\n\n不安を共有するだけでなく、展望を語ることがリーダーの役割だ。\n\n#リハビリ管理職に贈る偉人の一言 #希望 #リーダーシップ",
+      tags:["希望","展望","勇気"]
+    },
+    {
+      person:"西郷隆盛",era:"19世紀・薩摩藩士・明治維新の立役者",
+      quote:"人を相手にせず、天を相手にせよ。天を相手にして、己を尽くし、人を咎めず、我が誠の足らざるを尋ぬべし。",
+      orig:"",
+      analysis:"スタッフが思うように動かないとき、相手を責めるより自分の伝え方・関わり方を問い直すことが管理職の成熟だ。「なぜ動かないのか」より「自分の関わりに何が足りないか」と内省できるリーダーが、長期的に信頼される。",
+      post:"🌋 西郷隆盛の言葉\n\n「人を相手にせず、天を相手にせよ——我が誠の足らざるを尋ぬべし」\n\nスタッフが動かないとき、相手を責める前に——\n「自分の伝え方に何が足りないか」と内省できるリーダーが、\n長期的に信頼される。\n\n#リハビリ管理職に贈る偉人の一言 #内省 #リーダーシップ",
+      tags:["内省","誠実さ","信頼"]
+    },
+    {
+      person:"ヘルマン・ヘッセ",era:"19〜20世紀・作家・詩人",
+      quote:"孤独を恐れる者は、リーダーになるべきではない。孤独はリーダーの親友だ。",
+      orig:"",
+      analysis:"管理職になると、上からも下からも挟まれ「本当のことを話せる相手」が減る。その孤独を嘆くのではなく、孤独の中で自分の判断軸を磨く時間として使えるかどうかが、管理職としての成長を決める。",
+      post:"📚 ヘッセの言葉\n\n「孤独を恐れる者は、リーダーになるべきではない——孤独はリーダーの親友だ」\n\n管理職になると「本当のことを話せる相手」が減る。\nその孤独を嘆くのではなく、自分の判断軸を磨く時間として使う。\n\n孤独は、リーダーが成長する場所だ。\n\n#リハビリ管理職に贈る偉人の一言 #孤独 #成長",
+      tags:["孤独","成長","判断軸"]
+    },
+    {
+      person:"上杉鷹山",era:"江戸時代・米沢藩主・名君",
+      quote:"してみせて、言って聞かせて、させてみて、褒めてやらねば人は動かじ。",
+      orig:"",
+      analysis:"管理職が口だけで指示しても人は動かない。自ら率先して動き（してみせて）、理由を伝え（言って聞かせて）、任せて（させてみて）、認める（褒めてやる）——この4ステップを意識するだけで、スタッフの動きが変わる。",
+      post:"🏯 上杉鷹山の言葉\n\n「してみせて、言って聞かせて、させてみて、褒めてやらねば人は動かじ」\n\n口だけで指示しても人は動かない。\n①自ら動き②理由を伝え③任せて④認める。\n\nこの4ステップを意識するだけで、スタッフの動きが変わる。\n\n#リハビリ管理職に贈る偉人の一言 #人材育成 #リーダーシップ",
+      tags:["率先垂範","委任","承認"]
+    },
+    {
+      person:"ピーター・センゲ",era:"20世紀・MIT教授・学習する組織の提唱者",
+      quote:"本当のリーダーシップとは、人々が自分自身のビジョンを持てるよう支援することだ。",
+      orig:"Leadership is about creating a domain in which human beings continually deepen their understanding of reality and become more capable of participating in the unfolding of the world.",
+      analysis:"「管理職が目標を決め、スタッフはそれに従う」より「スタッフ一人ひとりが自分のビジョンを持ち、チームのビジョンと重なる部分を見つける」ほうが長期的に強いチームになる。管理職の仕事はビジョンを押しつけることではなく、引き出すことだ。",
+      post:"🌱 ピーター・センゲの言葉\n\n「真のリーダーシップは、人々が自分のビジョンを持てるよう支援することだ」\n\n管理職がビジョンを決めてスタッフが従う——より、\nスタッフ一人ひとりが自分のビジョンを持つチームの方が強い。\n\n管理職の仕事は、ビジョンを押しつけるのではなく引き出すことだ。\n\n#リハビリ管理職に贈る偉人の一言 #ビジョン #学習する組織",
+      tags:["ビジョン","学習する組織","引き出す"]
+    },
+    {
+      person:"新渡戸稲造",era:"明治〜昭和・教育者・農学者・武士道の著者",
+      quote:"真の勇気とは、怖いと感じながらも、なすべきことをなすことだ。",
+      orig:"Courage is doing what you're afraid to do.",
+      analysis:"管理職の「勇気が必要な場面」は日常にある。問題のある行動を注意する、経営層に意見を言う、人員削減の要請を断る——恐れを感じながらもなすべきことをする。その積み重ねがチームからの信頼を生む。",
+      post:"🌸 新渡戸稲造の言葉\n\n「真の勇気とは、怖いと感じながらも、なすべきことをなすことだ」\n\n問題行動を注意する、経営層に意見を言う、無理な要求を断る——\n恐れを感じながらもなすべきことをする。\n\nその積み重ねが、チームからの本当の信頼を生む。\n\n#リハビリ管理職に贈る偉人の一言 #勇気 #信頼",
+      tags:["勇気","信頼","行動"]
+    },
+    {
+      person:"山本五十六",era:"20世紀・海軍大将",
+      quote:"やってみせ、言って聞かせて、させてみせ、ほめてやらねば、人は動かじ。話し合い、耳を傾け、承認し、任せてやらねば、人は育たず。",
+      orig:"",
+      analysis:"「指示→実行→評価」の単純なサイクルでは人は育たない。対話・傾聴・承認・委任のプロセスを意識的に組み込む管理職が、スタッフの主体性を育て、10年後に強いチームを残す。人材育成は時間投資だ。",
+      post:"⚓ 山本五十六の言葉\n\n「話し合い、耳を傾け、承認し、任せてやらねば、人は育たず」\n\n指示→実行→評価だけでは人は育たない。\n対話・傾聴・承認・委任を意識的に組み込む管理職が、\n10年後に強いチームを残す。\n\n人材育成は、最大の時間投資だ。\n\n#リハビリ管理職に贈る偉人の一言 #人材育成 #委任",
+      tags:["対話","委任","時間投資"]
+    }
+  ]
+};
+
+let cur = 'staffing';
+let shownIndices = {staffing:[],change:[],data:[],burnout:[],admin:[],leadership:[]};
+let hist = [];
+
+function sel(btn) {
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  cur = btn.dataset.theme;
+}
+
+function tp(btn) {
+  const inp = document.getElementById('constraint');
+  if (btn.classList.contains('on')) {
+    btn.classList.remove('on');
+    inp.value = '';
+  } else {
+    document.querySelectorAll('.preset').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    inp.value = btn.dataset.val;
+  }
+}
+
+function rnd() {
+  const keys = Object.keys(DB);
+  const t = keys[Math.floor(Math.random() * keys.length)];
+  document.querySelectorAll('.tbtn').forEach(b => {
+    b.classList.remove('active');
+    if (b.dataset.theme === t) b.classList.add('active');
+  });
+  cur = t;
+  generate();
+}
+
+function generate() {
+  const constraint = document.getElementById('constraint').value.trim().toLowerCase();
+  const pool = DB[cur];
+
+  let candidates = pool.map((item, i) => ({item, i}));
+
+  if (constraint) {
+    const filtered = candidates.filter(({item}) =>
+      item.person.toLowerCase().includes(constraint) ||
+      item.era.toLowerCase().includes(constraint) ||
+      item.tags.some(t => t.toLowerCase().includes(constraint)) ||
+      item.quote.toLowerCase().includes(constraint)
+    );
+    if (filtered.length > 0) candidates = filtered;
+  }
+
+  const unshown = candidates.filter(({i}) => !shownIndices[cur].includes(i));
+  const pick = unshown.length > 0
+    ? unshown[Math.floor(Math.random() * unshown.length)]
+    : candidates[Math.floor(Math.random() * candidates.length)];
+
+  if (unshown.length > 0) {
+    shownIndices[cur].push(pick.i);
+    if (shownIndices[cur].length >= pool.length) shownIndices[cur] = [];
+  }
+
+  const themeColors = {
+    staffing:'#1D9E75', change:'#534AB7', data:'#378ADD',
+    burnout:'#D85A30', admin:'#888780', leadership:'#BA7517'
+  };
+  renderCard(pick.item, themeColors[cur]);
+
+  const themeLabels = {
+    staffing:'スタッフ育成', change:'変革・改革', data:'データ活用',
+    burnout:'燃え尽き防止', admin:'管理・書類', leadership:'リーダーシップ'
+  };
+  hist.unshift({person: pick.item.person, theme: cur, label: themeLabels[cur]});
+  if (hist.length > 8) hist.pop();
+  renderHist();
+}
+
+function renderCard(d, color) {
+  const kw = (d.tags||[]).map(k=>`<span class="tag">${k}</span>`).join('');
+  const orig = d.orig ? `<p class="qorig">${d.orig}</p>` : '';
+  window._post = d.post || '';
+
+  const el = document.getElementById('result');
+  el.innerHTML = `
+    <div class="card">
+      <div class="accent" style="background:${color}"></div>
+      <div class="cbody">
+        <p class="era">${d.era}</p>
+        <div class="qwrap">
+          <span class="qmark" aria-hidden="true">"</span>
+          <p class="qtext" id="qt"></p>
+        </div>
+        ${orig}
+        <p class="qattr">— ${d.person}</p>
+        <div class="tags">${kw}</div>
+        <div class="divider"></div>
+        <p class="slabel">リハビリ管理職への読み解き</p>
+        <p class="atext">${d.analysis}</p>
+        <div class="divider"></div>
+        <p class="slabel">X投稿文案</p>
+        <div class="postbox">${d.post}</div>
+        <div class="arow">
+          <button class="abtn" id="cpBtn" onclick="copyPost(this)">📋 投稿文をコピー</button>
+          <button class="abtn" onclick="generate()">🔄 別の言葉を引き出す</button>
+        </div>
+        <p class="counter" id="ctr"></p>
+      </div>
+    </div>`;
+
+  typeText('qt', d.quote, 28);
+  updateCounter();
+}
+
+function typeText(id, text, speed) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let i = 0;
+  el.textContent = '';
+  const t = setInterval(() => {
+    if (i < text.length) { el.textContent += text[i++]; }
+    else clearInterval(t);
+  }, speed);
+}
+
+function updateCounter() {
+  const pool = DB[cur];
+  const shown = shownIndices[cur].length;
+  const el = document.getElementById('ctr');
+  if (el) el.textContent = `このテーマ：${shown} / ${pool.length} パターン表示済み`;
+}
+
+function copyPost(btn) {
+  if (!window._post) return;
+  navigator.clipboard.writeText(window._post).then(() => {
+    btn.classList.add('ok');
+    btn.textContent = '✅ コピーしました';
+    setTimeout(() => {
+      btn.classList.remove('ok');
+      btn.textContent = '📋 投稿文をコピー';
+    }, 2000);
+  }).catch(() => {
+    btn.textContent = '⚠️ コピーできませんでした';
+    setTimeout(() => { btn.textContent = '📋 投稿文をコピー'; }, 2000);
+  });
+}
+
+function renderHist() {
+  const sec = document.getElementById('hsec');
+  const chips = document.getElementById('hchips');
+  sec.style.display = 'block';
+  chips.innerHTML = hist.map((h,i) =>
+    `<span class="chip" onclick="rerun(${i})">${h.person} · ${h.label}</span>`
+  ).join('');
+}
+
+function rerun(i) {
+  const h = hist[i];
+  if (!h) return;
+  cur = h.theme;
+  document.querySelectorAll('.tbtn').forEach(b => {
+    b.classList.remove('active');
+    if (b.dataset.theme === h.theme) b.classList.add('active');
+  });
+  generate();
+}
+</script>
+</body>
+</html>
